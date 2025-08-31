@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CineKit Rentals — Film Equipment, Simple Booking</title>
+  <meta name="description" content="CineKit Rentals: Vancouver film equipment rentals. Cameras, lenses, lighting & grip. Easy booking, fair rates, pro support." />
+  <style>
+    /* =========
+       Base + Theme
+       ========= */
+    :root{
+      --bg: #0b0d10;
+      --panel: #12161a;
+      --ink: #e8edf2;
+      --muted: #9fb0bf;
+      --brand: #6ee7ff;       /* cyan glow */
+      --accent: #ffb86b;      /* warm highlight */
+      --danger: #ff6e6e;
+      --ok: #6effa2;
+      --border: #1e2329;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --focus: 0 0 0 3px rgba(110,231,255,.35);
+      --maxw: 1120px;
+      --step--2: clamp(.78rem, .12vw + .74rem, .84rem);
+      --step--1: clamp(.93rem, .20vw + .87rem, 1rem);
+      --step-0: clamp(1.05rem, .35vw + .96rem, 1.15rem);
+      --step-1: clamp(1.25rem, .5vw + 1.12rem, 1.35rem);
+      --step-2: clamp(1.5rem, .9vw + 1.25rem, 1.8rem);
+      --step-3: clamp(1.9rem, 1.6vw + 1.45rem, 2.4rem);
+      --step-4: clamp(2.4rem, 2.6vw + 1.7rem, 3.2rem);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f7fafc; --panel:#ffffff; --ink:#0f141a; --muted:#5b7185;
+        --border:#e6e9ee; --shadow: 0 10px 30px rgba(10, 26, 40, .08);
+        --focus: 0 0 0 3px rgba(17, 151, 255, .25);
+      }
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink);
+      background: radial-gradient(1200px 600px at 70% -10%, rgba(110,231,255,.12), transparent 60%),
+                  radial-gradient(800px 400px at -10% 10%, rgba(255,184,107,.10), transparent 60%),
+                  var(--bg);
+      line-height:1.6;
+      font-size: var(--step-0);
+    }
+
+    a{color:inherit}
+    img{max-width:100%; display:block}
+
+    .wrap{width:min(100%, var(--maxw)); margin-inline:auto; padding-inline: clamp(1rem, 3vw, 1.25rem)}
+
+    /* =========
+       Header / Nav
+       ========= */
+    header{
+      position: sticky; top:0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(8px);
+      background: color-mix(in srgb, var(--panel) 70%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding-block: .65rem;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.7rem; text-decoration:none;
+      font-weight: 800; letter-spacing:.2px; white-space:nowrap;
+    }
+    .logo{
+      width: 34px; aspect-ratio: 1;
+      border-radius: 8px;
+      background:
+        radial-gradient(50% 50% at 70% 30%, var(--brand), transparent 60%),
+        linear-gradient(135deg, #111, #222);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 0 20px rgba(110,231,255,.2);
+    }
+    nav a{
+      text-decoration:none; font-weight:600; color:var(--muted);
+      padding:.55rem .8rem; border-radius:10px; display:inline-block;
+    }
+    nav a:hover, nav a:focus-visible{ color:var(--ink); background: color-mix(in srgb, var(--brand) 14%, transparent); outline:none }
+    .cta{
+      border:1px solid color-mix(in srgb, var(--brand) 40%, var(--border));
+      background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 18%, var(--panel)), var(--panel));
+      color:var(--ink); border-radius:12px; padding:.65rem .95rem; font-weight:700;
+      box-shadow: var(--shadow);
+    }
+    .cta:hover, .cta:focus-visible{ outline:none; box-shadow: var(--focus), var(--shadow) }
+
+    /* =========
+       Hero
+       ========= */
+    .hero{
+      display:grid; place-items:center;
+      min-height: 68svh;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+       conic-gradient(from 200deg at 60% 20%, rgba(110,231,255,.15), transparent 35% 100%),
+       radial-gradient(800px 300px at 50% 0%, rgba(110,231,255,.15), transparent 70%),
+       radial-gradient(700px 300px at 70% 100%, rgba(255,184,107,.12), transparent 60%);
+      pointer-events:none;
+    }
+    .hero-card{
+      position:relative;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 80%, transparent), var(--panel));
+      border:1px solid var(--border);
+      border-radius: clamp(16px, 3vw, 22px);
+      padding: clamp(1rem, 2.5vw, 2rem);
+      display:grid; gap: clamp(.75rem, 2vw, 1rem);
+      box-shadow: var(--shadow);
+      width:min(100% - 2rem, 980px);
+      margin: clamp(1rem, 3vw, 2rem);
+    }
+    .kicker{
+      color:var(--accent); font-weight:800; text-transform:uppercase; letter-spacing:.12em; font-size: var(--step--1)
+    }
+    .hero h1{ font-size: var(--step-4); line-height:1.1; margin:0 }
+    .hero p{ margin:0; color:var(--muted); font-size: var(--step-1) }
+    .hero-actions{ display:flex; flex-wrap:wrap; gap:.75rem; margin-top:.3rem }
+    .btn{
+      appearance:none; border:1px solid var(--border);
+      background: color-mix(in srgb, var(--brand) 12%, var(--panel));
+      color:var(--ink); padding:.85rem 1.1rem; border-radius:12px; font-weight:700;
+      text-decoration:none; display:inline-flex; align-items:center; gap:.6rem;
+      transition: transform .08s ease;
+    }
+    .btn:hover{ transform: translateY(-1px) }
+    .btn.alt{ background: transparent; color:var(--ink); border-color: color-mix(in srgb, var(--ink) 20%, var(--border)) }
+    .subnote{ font-size: var(--step--1); color: var(--muted) }
+
+    /* =========
+       Sections
+       ========= */
+    section{ scroll-margin-top: 90px; }
+    .section{
+      padding-block: clamp(2rem, 6vw, 4rem);
+    }
+    .section h2{ font-size: var(--step-3); margin:.25rem 0 .25rem }
+    .section p.lead{ color:var(--muted); margin:0 0 1.2rem; font-size: var(--step-0) }
+
+    /* =========
+       Gallery
+       ========= */
+    .grid{
+      display:grid;
+      gap: clamp(.9rem, 2.3vw, 1.2rem);
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px){ .grid{ grid-template-columns: repeat(2, 1fr) } }
+    @media (min-width: 960px){ .grid{ grid-template-columns: repeat(3, 1fr) } }
+
+    .card{
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow:hidden; display:flex; flex-direction:column; box-shadow: var(--shadow);
+    }
+    .card-visual{
+      aspect-ratio: 16/10; background:
+        linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.0)),
+        repeating-linear-gradient(90deg, rgba(110,231,255,.08) 0 2px, transparent 2px 6px),
+        radial-gradient(1200px 300px at 70% -30%, rgba(110,231,255,.36), transparent 60%),
+        linear-gradient(135deg, #0a0e13, #0d1319);
+      position:relative; display:grid; place-items:center; color: #b7d8e6;
+      border-bottom:1px solid var(--border);
+    }
+    .badge{
+      position:absolute; top:12px; left:12px;
+      background: color-mix(in srgb, var(--brand) 16%, #061018);
+      border: 1px solid color-mix(in srgb, var(--brand) 40%, var(--border));
+      color: var(--ink); font-weight:800; font-size: .82rem; padding:.25rem .5rem; border-radius:8px;
+    }
+    .visual-icon{
+      font-size: clamp(2.6rem, 3vw + 1.6rem, 3.2rem);
+      filter: drop-shadow(0 6px 18px rgba(110,231,255,.25));
+    }
+    .card-body{ padding: 1rem 1rem .9rem; display:grid; gap:.6rem }
+    .card h3{ margin:.2rem 0; font-size: var(--step-1); line-height:1.25 }
+    .meta{ color: var(--muted); font-size: var(--step--1) }
+    .price{ font-weight: 800 }
+    .card-actions{ margin-top:.3rem; display:flex; gap:.5rem; flex-wrap:wrap }
+    .chip{ font-size:.85rem; padding:.35rem .55rem; border-radius: 999px;
+           border:1px solid var(--border); color: var(--muted) }
+    .card .btn{ width: fit-content }
+
+    /* =========
+       Booking + Forms
+       ========= */
+    form{
+      display:grid; gap:.8rem;
+      background: var(--panel);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1rem, 2.5vw, 1.25rem);
+      box-shadow: var(--shadow);
+    }
+    .row{ display:grid; gap:.8rem }
+    @media (min-width: 720px){
+      .row.two{ grid-template-columns: 1fr 1fr }
+      .row.three{ grid-template-columns: repeat(3,1fr) }
+    }
+
+    label{ font-weight:700; font-size:.93rem }
+    .hint{ font-size:.85rem; color:var(--muted) }
+
+    input, select, textarea{
+      width:100%;
+      padding:.8rem .9rem; border-radius:12px;
+      border:1px solid var(--border);
+      background: color-mix(in srgb, var(--panel) 90%, transparent);
+      color:var(--ink);
+      font: inherit;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    input::placeholder, textarea::placeholder{ color: color-mix(in srgb, var(--muted) 70%, transparent) }
+    textarea{ min-height: 120px; resize: vertical }
+
+    input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible, .cta:focus-visible{
+      outline: none; box-shadow: var(--focus)
+    }
+
+    .note{
+      background: color-mix(in srgb, var(--brand) 10%, var(--panel));
+      border: 1px dashed color-mix(in srgb, var(--brand) 40%, var(--border));
+      color: var(--muted);
+      padding:.75rem; border-radius:12px;
+      font-size: var(--step--1);
+    }
+
+    /* =========
+       Hours / Footer
+       ========= */
+    .hours{
+      display:grid; gap:1rem;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 85%, transparent), var(--panel));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1rem, 2.5vw, 1.25rem);
+      box-shadow: var(--shadow);
+    }
+    .hours ul{ list-style:none; padding:0; margin:0; display:grid; gap:.35rem }
+    .hours li{ display:flex; justify-content:space-between; gap:.75rem; padding:.35rem 0; border-bottom:1px dashed var(--border) }
+    .hours li:last-child{ border-bottom:0 }
+
+    footer{
+      border-top: 1px solid var(--border);
+      color:var(--muted);
+      padding: 1.2rem 0 2.5rem;
+      font-size: var(--step--1);
+    }
+
+    /* =========
+       Utilities
+       ========= */
+    .center{ text-align:center }
+    .muted{ color:var(--muted) }
+    .spacer{ height: clamp(1rem, 3vw, 1.5rem) }
+
+    /* Respect motion prefs */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="wrap nav" role="navigation" aria-label="Primary">
+      <a class="brand" href="#home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>CineKit Rentals</span>
+      </a>
+      <nav>
+        <a href="#gear">Gear</a>
+        <a href="#booking">Book</a>
+        <a href="#hours">Hours</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <main id="home" class="hero">
+    <div class="hero-card wrap" role="region" aria-labelledby="hero-title">
+      <div class="kicker">Film Equipment • Same-Day Pickup</div>
+      <h1 id="hero-title">Pro gear. Fair rates. Smooth shoots.</h1>
+      <p>Trusted by indie crews and studio teams across Vancouver. Cameras, lenses, lighting, and grip—maintained, tested, and ready to roll.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#booking" aria-label="Book equipment now">⚡ Book &amp; Rent</a>
+        <a class="btn alt" href="#gear" aria-label="View featured gear">🎬 View Gear</a>
+      </div>
+      <div class="subnote">Insurance accepted • Weekend packages • Student discounts</div>
+    </div>
+  </main>
+
+  <!-- ===== Gear Gallery ===== -->
+  <section id="gear" class="section wrap" aria-labelledby="gear-title">
+    <h2 id="gear-title">Featured Gear</h2>
+    <p class="lead">Three high-demand kits. Day rates include basic accessories. Custom builds available on request.</p>
+
+    <div class="grid" role="list">
+      <!-- Card 1 -->
+      <article class="card" role="listitem">
+        <div class="card-visual" aria-hidden="true">
+          <span class="badge">Camera Kit</span>
+          <div class="visual-icon">📷</div>
+        </div>
+        <div class="card-body">
+          <h3>ARRI ALEXA Mini (Body)</h3>
+          <div class="meta">ProRes / ARRIRAW ready · PL mount · 14+ stops DR</div>
+          <div class="chip">2x 256GB CFast</div>
+          <div class="chip">V-Lock plate</div>
+          <div class="chip">Top handle</div>
+          <div><span class="price">$650/day</span> · $1,900/week</div>
+          <div class="card-actions">
+            <a class="btn" href="#booking">Reserve</a>
+            <a class="btn alt" href="#contact">Ask about lenses</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" role="listitem">
+        <div class="card-visual" aria-hidden="true">
+          <span class="badge">Cinema Compact</span>
+          <div class="visual-icon">🎥</div>
+        </div>
+        <div class="card-body">
+          <h3>Sony FX6 Package</h3>
+          <div class="meta">S-Cinetone · 4K 10-bit · E-mount</div>
+          <div class="chip">24-105mm f/4</div>
+          <div class="chip">2x BP-U batteries</div>
+          <div class="chip">128GB SDXC</div>
+          <div><span class="price">$220/day</span> · $660/week</div>
+          <div class="card-actions">
+            <a class="btn" href="#booking">Reserve</a>
+            <a class="btn alt" href="#contact">Add audio kit</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card" role="listitem">
+        <div class="card-visual" aria-hidden="true">
+          <span class="badge">Stabilization</span>
+          <div class="visual-icon">🪄</div>
+        </div>
+        <div class="card-body">
+          <h3>DJI Ronin-S Gimbal</h3>
+          <div class="meta">Up to 3.6kg payload · SmoothTrack</div>
+          <div class="chip">Follow focus</div>
+          <div class="chip">Battery grip</div>
+          <div class="chip">Case</div>
+          <div><span class="price">$45/day</span> · $135/week</div>
+          <div class="card-actions">
+            <a class="btn" href="#booking">Reserve</a>
+            <a class="btn alt" href="#contact">Compatibility check</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="spacer"></div>
+    <p class="muted">Need lights, grip, or lenses? <a href="#contact">Tell us your shot list</a> and we’ll build a kit.</p>
+  </section>
+
+  <!-- ===== Booking (Rent) ===== -->
+  <section id="booking" class="section wrap" aria-labelledby="book-title">
+    <h2 id="book-title">Book &amp; Rent</h2>
+    <p class="lead">Select your dates and gear. We’ll confirm availability and send a pickup window and invoice.</p>
+
+    <form action="#" method="post" aria-describedby="book-help">
+      <p id="book-help" class="note">Tip: Bring government ID and proof of insurance for camera bodies. Payment due on pickup unless pre-arranged.</p>
+
+      <div class="row two">
+        <div>
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Alex Doe" autocomplete="name" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="alex@example.com" autocomplete="email" required />
+        </div>
+      </div>
+
+      <div class="row two">
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="+1 (604) 555-0123" autocomplete="tel" />
+        </div>
+        <div>
+          <label for="company">Company / Production</label>
+          <input id="company" name="company" type="text" placeholder="ProdCo / Student" />
+        </div>
+      </div>
+
+      <div class="row three">
+        <div>
+          <label for="start">Start date</label>
+          <input id="start" name="start" type="date" required />
+        </div>
+        <div>
+          <label for="end">End date</label>
+          <input id="end" name="end" type="date" required />
+        </div>
+        <div>
+          <label for="pickup">Pickup time</label>
+          <select id="pickup" name="pickup" required>
+            <option value="" selected disabled>Select a window</option>
+            <option>9:00–10:00</option>
+            <option>10:00–12:00</option>
+            <option>13:00–15:00</option>
+            <option>15:00–17:00</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div>
+          <label for="gear">Gear requested</label>
+          <select id="gear" name="gear" required>
+            <option value="" selected disabled>Choose an item</option>
+            <option>ARRI ALEXA Mini (Body)</option>
+            <option>Sony FX6 Package</option>
+            <option>DJI Ronin-S Gimbal</option>
+            <option>Custom build (describe below)</option>
+          </select>
+        </div>
+        <div>
+          <label for="insurance">Insurance</label>
+          <select id="insurance" name="insurance" required>
+            <option value="" selected disabled>Coverage status</option>
+            <option>COI available</option>
+            <option>Student coverage</option>
+            <option>No insurance (request deposit)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="notes">Notes / add-ons</label>
+        <textarea id="notes" name="notes" placeholder="Add lenses, audio, lighting needs, or camera build details…"></textarea>
+        <div class="hint">By submitting, you agree to our standard rental terms and responsibility for equipment during your rental period.</div>
+      </div>
+
+      <div class="hero-actions" style="margin-top:.25rem">
+        <button class="btn" type="submit">Submit Booking Request</button>
+        <a class="btn alt" href="#contact">Questions? Contact us</a>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== Hours & Location ===== -->
+  <section id="hours" class="section wrap" aria-labelledby="hours-title">
+    <h2 id="hours-title">Hours &amp; Location</h2>
+    <p class="lead">Central Vancouver warehouse. Street parking. After-hours returns by arrangement.</p>
+
+    <div class="hours" role="group" aria-label="Operating hours">
+      <div>
+        <strong>Address</strong><br/>
+        1234 Industrial Ave, Vancouver, BC V6B 1A1<br/>
+        <span class="muted">Unit 5 • Buzz “CineKit” on arrival</span>
+      </div>
+
+      <ul aria-label="Weekly hours">
+        <li><span>Mon–Fri</span><span>9:00–17:30</span></li>
+        <li><span>Saturday</span><span>10:00–15:00</span></li>
+        <li><span>Sunday</span><span>By appointment</span></li>
+        <li><span>Stat Holidays</span><span>Closed</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact" class="section wrap" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p class="lead">Tell us what you’re shooting and we’ll suggest a reliable kit within your budget.</p>
+
+    <form action="#" method="post" aria-describedby="contact-help">
+      <p id="contact-help" class="note">We typically reply within a business day. For urgent bookings, mention your pickup time.</p>
+
+      <div class="row two">
+        <div>
+          <label for="cname">Name</label>
+          <input id="cname" name="name" type="text" placeholder="Alex Doe" required />
+        </div>
+        <div>
+          <label for="cemail">Email</label>
+          <input id="cemail" name="email" type="email" placeholder="alex@example.com" required />
+        </div>
+      </div>
+
+      <div class="row two">
+        <div>
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" placeholder="Quote request / Lens availability / Account setup…" required />
+        </div>
+        <div>
+          <label for="ctype">Topic</label>
+          <select id="ctype" name="topic" required>
+            <option value="" selected disabled>Select one</option>
+            <option>Booking</option>
+            <option>Account / COI</option>
+            <option>Gear recommendation</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="cmsg">Message</label>
+        <textarea id="cmsg" name="message" placeholder="Share your project details, dates, and any must-have items…" required></textarea>
+      </div>
+
+      <div class="hero-actions" style="margin-top:.25rem">
+        <button class="btn" type="submit">Send Message</button>
+        <a class="btn alt" href="#booking">Go to booking</a>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="wrap" role="contentinfo">
+    <div>&copy; <span id="year">2025</span> CineKit Rentals. All rights reserved.</div>
+    <div class="muted">This is a demo single-page HTML &amp; CSS site (no JavaScript). Replace addresses, rates, and terms with your own.</div>
+  </footer>
+</body>
+</html>
